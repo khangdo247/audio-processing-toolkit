@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.audioprocessing.view.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.audioprocessing.controller.SegmentController"
+      spacing="20" 
+      style="-fx-padding: 20; -fx-background-color: white;">
+
+    <HBox spacing="10">
+        <Button text="Browse"
+                fx:id="browseButton"
+                onAction="#handleBrowseFile"
+                style="-fx-padding: 10; -fx-background-color: #42ef42ff; -fx-text-fill: #333333; -fx-font-weight: bold" />
+
+        <Button text="Add Segment"
+                fx:id="addSegmentButton"
+                onAction="#handleAddSegment"
+                style="-fx-padding: 10; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold" />
+
+        <Button text="Apply"
+                fx:id="applyButton"
+                onAction="#handleApply"
+                style="-fx-padding: 10; -fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold" />
+
+        <Label fx:id="fileInfo" style="-fx-font-size: 15; -fx-text-fill: #333333; -fx-alignment: center-left" />
+    </HBox>
+
+    <VBox>
+        <Label style="-fx-font-size: 15; -fx-text-fill: #333333;" text="Original Audio"/>
+        <WaveformCanvas fx:id="originalAudio" />
+    </VBox>
+
+    <Separator style="-fx-background-color: #E0E0E0;"/>
+
+    <VBox>
+        <Label style="-fx-font-size: 15; -fx-text-fill: #333333;" text="Processed Audio"/>
+        <WaveformCanvas fx:id="processedAudio" />
+    </VBox>
+
+    <Separator style="-fx-background-color: #E0E0E0;"/>
+
+    <VBox fx:id="segmentContainer" />
+
+</VBox>

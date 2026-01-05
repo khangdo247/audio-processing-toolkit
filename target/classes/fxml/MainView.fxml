@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.audioprocessing.view.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.audioprocessing.controller.AudioController"
+            prefHeight="650.0" prefWidth="1100.0"
+            style="-fx-background-color: #F5F5F5;">
+
+    <!-- Top: Buttons -->
+    <top>
+        <VBox style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 1 0;">
+
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 10;">
+                <Button fx:id="loadButton" text="Load Audio" onAction="#handleLoadAudio"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 8 20; -fx-font-size: 13px; -fx-cursor: hand;"/>
+                <Button fx:id="saveButton" text="Export" onAction="#handleSaveAudio"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 8 20; -fx-font-size: 13px; -fx-cursor: hand;"/>
+                <Button fx:id="resetButton" text="Reset" onAction="#handleReset"
+                        style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-padding: 8 20; -fx-font-size: 13px; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center: Waveform Visualization -->
+    <center>
+        <VBox spacing="0" style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-width: 0;">
+            <VBox.margin>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </VBox.margin>
+
+            <HBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 1 0;">
+                <Label text="Waveform Visualization" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+            </HBox>
+
+            <!-- Waveforms Container -->
+            <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white;">
+                <!-- Original Waveform -->
+                <VBox spacing="8">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Original" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-font-weight: normal;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="playOriginalButton" text="▶ Play" onAction="#handlePlayOriginal"
+                                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 4 12; -fx-font-size: 11px; -fx-cursor: hand;"/>
+                        <Button fx:id="stopOriginalButton" text="■ Stop" onAction="#handleStopOriginal"
+                                style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-padding: 4 12; -fx-font-size: 11px; -fx-cursor: hand;"/>
+                    </HBox>
+                    <StackPane style="-fx-background-color: #FAFAFA; -fx-border-color: #E0E0E0; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4;">
+                        <WaveformCanvas fx:id="originalWaveform" width="700" height="100"/>
+                    </StackPane>
+                </VBox>
+
+                <!-- Processed Waveform -->
+                <VBox spacing="8">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Processed" style="-fx-font-size: 12px; -fx-text-fill: #2196F3; -fx-font-weight: normal;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="playProcessedButton" text="▶ Play" onAction="#handlePlayProcessed"
+                                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 4 12; -fx-font-size: 11px; -fx-cursor: hand;"/>
+                        <Button fx:id="stopProcessedButton" text="■ Stop" onAction="#handleStopProcessed"
+                                style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-padding: 4 12; -fx-font-size: 11px; -fx-cursor: hand;"/>
+                    </HBox>
+                    <StackPane style="-fx-background-color: #FAFAFA; -fx-border-color: #E0E0E0; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4;">
+                        <WaveformCanvas fx:id="processedWaveform" width="700" height="100"/>
+                    </StackPane>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Audio Section Selector" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-font-weight: bold;"/>
+                    <TimelineSelector fx:id="timelineSelector"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- Right: Settings Panel -->
+    <right>
+        <VBox spacing="0" prefWidth="320" style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 0 1;">
+            <!-- Settings Title -->
+            <HBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 1 0;">
+                <Label text="Settings" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+            </HBox>
+
+            <!-- Settings Content -->
+            <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white;">
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="noiseReductionCheck" text="Noise Reduction"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Strength:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 70;"/>
+                        <Slider fx:id="noiseStrengthSlider" min="0" max="100" value="50"
+                                prefWidth="140" style="-fx-background-color: transparent;"/>
+                        <Label fx:id="noiseStrengthLabel" text="50%"
+                               style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 40;"/>
+                    </HBox>
+                </VBox>
+
+                <Separator style="-fx-background-color: #E0E0E0;"/>
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="normalizationCheck" text="Normalization"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Target:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 70;"/>
+                        <Slider fx:id="targetDbSlider" min="-30" max="0" value="-20"
+                                prefWidth="140" style="-fx-background-color: transparent;"/>
+                        <Label fx:id="targetDbLabel" text="-20dB"
+                               style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 40;"/>
+                    </HBox>
+                </VBox>
+
+                <Separator style="-fx-background-color: #E0E0E0;"/>
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="silenceTrimCheck" text="Silence Trim"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                </VBox>
+
+                <Separator style="-fx-background-color: #E0E0E0;"/>
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="resampleCheck" text="Resample"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Target:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 70;"/>
+                        <ComboBox fx:id="sampleRateCombo" prefWidth="150" style="-fx-font-size: 12px;"/>
+                    </HBox>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="applyButton" text="Apply" onAction="#handleApplyProcessing"
+                        maxWidth="Infinity" prefHeight="45"
+                        style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 4;"/>
+            </VBox>
+        </VBox>
+    </right>
+
+    <!-- Bottom: Status Bar -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT"
+              style="-fx-background-color: white; -fx-padding: 10 15; -fx-border-color: #E0E0E0; -fx-border-width: 1 0 0 0;">
+            <Label text="Status:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-font-weight: bold;"/>
+            <Label fx:id="statusLabel" text="Ready" style="-fx-font-size: 12px; -fx-text-fill: #4CAF50;"/>
+            <Label text="|" style="-fx-font-size: 12px; -fx-text-fill: #CCCCCC;"/>
+            <Label text="File:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-font-weight: bold;"/>
+            <Label fx:id="fileInfoLabel" text="No file loaded" style="-fx-font-size: 12px; -fx-text-fill: #666666;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

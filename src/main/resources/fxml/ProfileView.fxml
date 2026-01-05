@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.audioprocessing.view.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.audioprocessing.controller.ProfileController"
+            prefHeight="650.0" prefWidth="1100.0"
+            style="-fx-background-color: #F5F5F5;">
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-width: 1;">
+            <VBox spacing="0" fx:id="vBox" style="-fx-background-color: white; -fx-padding: 15;">
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <right>
+        <VBox spacing="0" prefWidth="320" style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 0 1;">
+            <HBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 1 0;">
+                <Label text="Settings" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+            </HBox>
+
+            <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white;">
+
+                <VBox>
+                    <Label text="Enter the profile name" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333;"  />
+                    <TextField fx:id="profileName" style="-fx-font-size: 14px; -fx-text-fill: #333333;"/>
+                </VBox>
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="noiseReductionCheck" text="Noise Reduction"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Strength:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 70;"/>
+                        <Slider fx:id="noiseStrengthSlider" min="0" max="100" value="50"
+                                prefWidth="140" style="-fx-background-color: transparent;"/>
+                        <Label fx:id="noiseStrengthLabel" text="50%"
+                               style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 40;"/>
+                    </HBox>
+                </VBox>
+
+                <Separator style="-fx-background-color: #E0E0E0;"/>
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="normalizationCheck" text="Normalization"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Target:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 70;"/>
+                        <Slider fx:id="targetDbSlider" min="-30" max="0" value="-20"
+                                prefWidth="140" style="-fx-background-color: transparent;"/>
+                        <Label fx:id="targetDbLabel" text="-20dB"
+                               style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 40;"/>
+                    </HBox>
+                </VBox>
+
+                <Separator style="-fx-background-color: #E0E0E0;"/>
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="silenceTrimCheck" text="Silence Trim"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                </VBox>
+
+                <Separator style="-fx-background-color: #E0E0E0;"/>
+
+                <VBox spacing="10">
+                    <CheckBox fx:id="resampleCheck" text="Resample"
+                              style="-fx-font-size: 13px; -fx-text-fill: #333333;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Target:" style="-fx-font-size: 12px; -fx-text-fill: #666666; -fx-min-width: 70;"/>
+                        <ComboBox fx:id="sampleRateCombo" prefWidth="150" style="-fx-font-size: 12px;"/>
+                    </HBox>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="createButton" text="Create Profile" onAction="#handleCreateProfile"
+                        maxWidth="Infinity" prefHeight="45"
+                        style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 4;"/>
+
+                <Button fx:id="cancelButton" text="Cancel Edit" onAction="#handleCancelEdit"
+                        maxWidth="Infinity" prefHeight="40" visible="false" managed="false"
+                        style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 4;"/>
+            </VBox>
+        </VBox>
+    </right>
+
+</BorderPane>

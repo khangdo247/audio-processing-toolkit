@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.audioprocessing.controller.BatchController"
+      spacing="20" style="-fx-padding: 20; -fx-background-color: white;">
+
+    <Label text="Batch Audio Processing" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="10">
+        <Label text="Input Folder:" style="-fx-font-size: 12px;"/>
+        <HBox spacing="10">
+            <TextField fx:id="inputFolderField" editable="false" HBox.hgrow="ALWAYS"/>
+            <Button text="Browse" onAction="#handleSelectInputFolder"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 8 20;"/>
+        </HBox>
+
+        <Label text="Output Folder:" style="-fx-font-size: 12px;"/>
+        <HBox spacing="10">
+            <TextField fx:id="outputFolderField" editable="false" HBox.hgrow="ALWAYS"/>
+            <Button text="Browse" onAction="#handleSelectOutputFolder"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 8 20;"/>
+        </HBox>
+
+        <Label fx:id="fileCountLabel" text="Files found: 0" style="-fx-font-size: 12px; -fx-text-fill: #666666;"/>
+    </VBox>
+
+    <Separator style="-fx-background-color: #E0E0E0;"/>
+
+    <VBox spacing="15">
+        <Label text="Processing Settings" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+        <VBox spacing="8">
+            <CheckBox fx:id="noiseReductionCheck" text="Noise Reduction"
+                      style="-fx-font-size: 13px;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Strength:" style="-fx-font-size: 12px; -fx-min-width: 70;"/>
+                <Slider fx:id="noiseStrengthSlider" min="0" max="100" value="50" prefWidth="200"/>
+                <Label fx:id="noiseStrengthLabel" text="50%" style="-fx-font-size: 12px; -fx-min-width: 40;"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="8">
+            <CheckBox fx:id="normalizationCheck" text="Normalization"
+                      style="-fx-font-size: 13px;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Target:" style="-fx-font-size: 12px; -fx-min-width: 70;"/>
+                <Slider fx:id="targetDbSlider" min="-30" max="0" value="-20" prefWidth="200"/>
+                <Label fx:id="targetDbLabel" text="-20dB" style="-fx-font-size: 12px; -fx-min-width: 40;"/>
+            </HBox>
+        </VBox>
+
+        <CheckBox fx:id="silenceTrimCheck" text="Silence Trim" style="-fx-font-size: 13px;"/>
+
+        <VBox spacing="8">
+            <CheckBox fx:id="resampleCheck" text="Resample" style="-fx-font-size: 13px;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Target:" style="-fx-font-size: 12px; -fx-min-width: 70;"/>
+                <ComboBox fx:id="sampleRateCombo" prefWidth="150" style="-fx-font-size: 12px;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <Separator style="-fx-background-color: #E0E0E0;"/>
+
+    <VBox spacing="10">
+        <Label text="Progress" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <ProgressBar fx:id="progressBar" progress="0" prefWidth="Infinity" prefHeight="25"/>
+        <Label fx:id="statusLabel" text="Ready" style="-fx-font-size: 12px; -fx-text-fill: #666666;"/>
+    </VBox>
+
+    <HBox spacing="10">
+        <Button fx:id="startButton" text="Start Processing" onAction="#handleStart"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 10 30; -fx-font-size: 14px;"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"
+                style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-padding: 10 30; -fx-font-size: 14px;"/>
+    </HBox>
+
+</VBox>
